@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "dd0debf72bae8809476a1eef7a343048aafcf19d79daf07e4a5c5bb76d7ae772",
-      "source": {
-        "revision": "0097681b4c8c039c4443eedf9982047df5b6d1c3",
-        "path": "README.md",
-        "sha256": "e721371bbc52ae51699449cd51a4754bbd26c0d74cd8ca5f6aa16f245e41cb05",
-        "authors": [
-          "Richard P. Brent",
-          "Hideyuki Ohtsuka",
-          "Judy-anne H. Osborn",
-          "Helmut Prodinger"
-        ],
-        "locator": "Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (32). The original conjecture is arXiv:1411.1477v1, Section 5, p. 10, equation (5.14).",
-        "prior_credit": "Richard P. Brent, Hideyuki Ohtsuka, Judy-anne H. Osborn, and Helmut Prodinger proposed the identity in 2014. Section 5 of their 2016 journal article credits Alin Bostan, Pierre Lairez, and Bruno Salvy, who report their computational proof for the full identity in Multiple binomial sums, arXiv:1510.07487v1, Section 7.3.2, p. 31, [12, Eq. 5.14]. Christian Krattenthaler and Carsten Schneider also give the same evaluation in arXiv:1607.05314v1, Section 6, p. 30, equation (6.7)."
-      },
       "reading": {
         "en": {
           "statement": "For every nonnegative integer $n$, the following identity holds.\n\n$$\n\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\n  \\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert i^3j^3(i^2-j^2)\\rvert\n=\n\\frac{2n^4(n-1)(3n^2-6n+2)}{(2n-1)(2n-3)}\n  \\binom{2n}{n}^{2}.\n$$",
@@ -38,7 +23,46 @@
           "title": "带三次乘积权重的中心二项式双和闭式",
           "value": "形式化明确了权重、两个求和指标的完整范围，以及对每个非负整数参数成立的有理闭式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "下标区间两端均保留。n = 0、1 时等式为 0 = 0。对所有整数 n，2n−1 和 2n−3 都是非零奇数。",
+        "correspondence": {
+          "conclusion": "两个带中心二项式系数的有限和等于闭式。权重是两指标三次幂与平方差的乘积的绝对值。闭式是有理因子乘中心二项式系数平方。",
+          "correspondence": "Target 第 7–8 行定义本题所需的零延拓，第 12–15 行实现独立闭区间、两个平移系数和完整权重，第 19–23 行在自然数全称量词下给出有理数等式。登记为 written-result，保留历史原式及书面证明归功。",
+          "definitions": "首版第 3 页及刊本第 1.1 节给出二项式系数的零延拓。对 n ≥ 0 有 0 ≤ n+i ≤ 2n 当且仅当 −n ≤ i ≤ n，对 j 同理。这给出两个独立的闭区间。https://arxiv.org/pdf/1411.1477v1#page=3 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+          "hypotheses": "对任意非负整数 n 断言恒等式。首版第 9 页给出的 1 ≤ n ≤ 100 是数值检验范围。采用原文的整数记号与零延拓，负 n 时两边都为零。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10",
+          "reviewer": "site-review-J9T2Oy_DyvC9EsesBR69TlggClimutzxDaozRqB0uCE",
+          "scope": "核对永久题号 L4H-20261215-024453-2A42-CubicWeightedCenteredDoubleBinomialSum 的冻结修订 1、历史猜想、刊本闭式、计算证明、补充求值及登记。Lean 核对覆盖所附命题定义及其辅助函数的源码。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31 https://arxiv.org/pdf/1607.05314v1#page=30",
+          "source_statement": "Brent、Ohtsuka、Osborn、Prodinger 在 2014 年 arXiv 首版第 5 节印刷与 PDF 第 10 页以带问号的等号提出 (5.14)。2016 年刊本第 5.1 节 (32) 给出完整闭式。刊本第 5 节明确归功于 Bostan、Lairez、Salvy。三人的 arXiv 首版第 7.3.2 节印刷与 PDF 第 31 页报告计算证明，最后一式标为 [12, Eq. 5.14]。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Finset.Icc、有限求和、Nat.choose、整数和有理数嵌入及有理数绝对值。书面求值可用二项式对称性、相邻项关系和有限望远镜求和复核。",
+        "domains": "n 遍历自然数，i 和 j 独立遍历 −n 到 n 的整数。二项式系数先作为自然数计数，嵌入 ℚ 后参与权重、求和、除法与等式。",
+        "evidence": {
+          "audit_sha256": "68610097f7dc403de26a723b56b475680c7bc0d2944e686505323590a0b58a7a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4773ea993bf8f91e862528ceb49e27cb9c7abe8222c61e0cc4ffeb37ef4cbf46"
+        },
+        "nonvacuity": "n = 2 时两侧同为 768。左端由 (|i|,|j|) = (1,2) 或 (2,1) 的八项贡献，每项为 96。",
+        "preparer": "site-publication-0097681b4c8c039c4443eedf9982047df5b6d1c3",
+        "reviewer": "site-review-J9T2Oy_DyvC9EsesBR69TlggClimutzxDaozRqB0uCE",
+        "source_sha256": "e721371bbc52ae51699449cd51a4754bbd26c0d74cd8ca5f6aa16f245e41cb05",
+        "target_digest": "dd0debf72bae8809476a1eef7a343048aafcf19d79daf07e4a5c5bb76d7ae772"
+      },
+      "source": {
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (32). The original conjecture is arXiv:1411.1477v1, Section 5, p. 10, equation (5.14).",
+        "path": "README.md",
+        "prior_credit": "Richard P. Brent, Hideyuki Ohtsuka, Judy-anne H. Osborn, and Helmut Prodinger proposed the identity in 2014. Section 5 of their 2016 journal article credits Alin Bostan, Pierre Lairez, and Bruno Salvy, who report their computational proof for the full identity in Multiple binomial sums, arXiv:1510.07487v1, Section 7.3.2, p. 31, [12, Eq. 5.14]. Christian Krattenthaler and Carsten Schneider also give the same evaluation in arXiv:1607.05314v1, Section 6, p. 30, equation (6.7).",
+        "revision": "0097681b4c8c039c4443eedf9982047df5b6d1c3",
+        "sha256": "e721371bbc52ae51699449cd51a4754bbd26c0d74cd8ca5f6aa16f245e41cb05"
+      },
+      "state": "ready",
+      "target_digest": "dd0debf72bae8809476a1eef7a343048aafcf19d79daf07e4a5c5bb76d7ae772"
     }
   }
 }
